@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Stuttering Empire — Anxiety</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; cursor:none !important; }
+html, body { width:100%; height:100%; background:#000; color:#fff; overflow:hidden; }
+
+#bg-rain { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+#bg-rain canvas { display:block; width:100%!important; height:100%!important; }
+
+.scanlines { position:fixed; inset:0; z-index:1; pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.06) 2px,rgba(0,0,0,0.06) 4px); }
+
+#sword-cursor { position:fixed; top:0; left:0; width:100%; height:100%; z-index:9998; pointer-events:none; opacity:1; }
+
+.sa-topbar {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  height:48px;
+  background:#000000;
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(162,0,0,0.15);
+  display:flex; align-items:center; justify-content:center;
+  gap:18px;
+}
+.sa-topbar-label {
+  font-family:'Share Tech Mono',monospace; font-size:0.68rem;
+  letter-spacing:0.25em; color:rgba(255,255,255,0.3); text-transform:uppercase;
+}
+.sa-topbar-link {
+  font-family:'Orbitron',sans-serif; font-size:0.6rem; font-weight:600;
+  letter-spacing:4px; text-transform:uppercase; text-decoration:none;
+  color:rgba(162,0,0,0.9); border:1px solid rgba(162,0,0,0.3);
+  padding:5px 16px; transition:color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  cursor:none;
+}
+.sa-topbar-link:hover {
+  color:#cc2222; border-color:rgba(162,0,0,0.7);
+  box-shadow:0 0 14px rgba(162,0,0,0.35);
+}
+
+.sa-card {
+  position:fixed; inset:0; z-index:10;
+  top:48px;
+  overflow-y:auto;
+  padding:0;
+}
+.sa-card { scrollbar-width:none; -ms-overflow-style:none; }
+.sa-card::-webkit-scrollbar { display:none; }
+
+.sa-inner {
+  width:100%; max-width:820px;
+  margin:3.5rem auto 3.5rem;
+  padding:3rem 3rem 3rem;
+  background:rgba(4,4,13,0.55);
+  border:1px solid rgba(162,0,0,0.1);
+}
+
+.sa-title {
+  font-family:'Orbitron',sans-serif; font-size:1.4rem; font-weight:700;
+  letter-spacing:5px; color:#fff; margin-bottom:2rem;
+  border-bottom:1px solid rgba(162,0,0,0.15); padding-bottom:1rem;
+}
+
+.ko-hero-section-body {
+  font-family:'Rajdhani',sans-serif; font-size:1rem; font-weight:500;
+  line-height:2.1; color:rgba(255,255,255,0.75);
+}
+</style>
+</head>
+<body>
+<div class="scanlines"></div>
+<div id="bg-rain"></div>
+<canvas id="sword-cursor"></canvas>
+
+<div class="sa-topbar">
+  <span class="sa-topbar-label">The Stuttering Empire</span>
+  <a class="sa-topbar-link" href="https://site-se.github.io/" target="_blank">Visit the Full Website ›</a>
+</div>
+
+<div class="sa-card">
+  <div class="sa-inner">
+    <div class="sa-title">Anxiety, Negative Emotions</div>
+    <p class="ko-hero-section-body">The brain works on probability and being able to avoid consequences (based on desire values). In other words if you desire an outcome (a reward) then the desire value is high. If you do not desire an outcome (a consequence) then the desire value is low. You can consider positive values to be rewards and negative values to be consequences. So for example a 5 would be a reward and a -5 would be a consequence. If the value is -1 or 0 or 1 that means great indifference towards an outcome occurring in the environment. If let's say you get a desire value of -30 then that would be highly consequential and you would greatly would want to avoid the outcome from taking place to begin with in the environment. This means the brain will send instruction to try to avoid an environmental consequence from taking place. The brain would send an instruction to take an action in the environment to avoid the consequence. Examples of this could be if you're out in the mountains and you encounter a mountain lion. The brain sees this as more than consequential because you want to avoid suffering and the more potential suffering there is (meaning you feel a lot of either mental or physical pain) then the more the brain would want to avoid it, thus the desire value being negative. On a slight tangent, I call it a desire value even when the number is negative because that means you desire avoiding an outcome. So the brain has to actively predict the probability whether or not a bad outcome is going to take place in the environment. This means that there are 2 approaches to anxiety (including other potential categories such as drinking alcohol that would be an example of brain flooding input). The first way is avoidance so this is when the brain asks you to take an action to increase the probability of avoiding a bad outcome and you decide to follow through so you accept the desire to act. This is to again reduce the probability of the bad outcome taking place. You can call this an avoidance behavior although slightly different to that of psychology. In this case avoidance is a good thing because you're taking proactive measures to avoiding a bad outcome. As a result anxiety is going to be greatly reduced because the brain doesn't believe that this bad outcome is going to happen (even if it did it would be a low enough probability that you wouldn't even feel anxiety). So the goal is to reduce the probability as much as possible. If you have exam anxiety and if you study for an exam that is going to greatly reduce the probability so thus you will feel more confident, you will have less hesitation and thus less anxiety as a result. The second way is through acceptance. This is when you realize that it's better to accept the outcome rather than to avoid the bad outcome, perhaps because you've been dealing with the problem for a long time such as trauma or because you don't believe it is possible anymore to avoid the outcome. This is done by declining the brain's request to act on a desire. So remember earlier we discussed how accepting the brain's request to act is to avoid a bad outcome, or at least try to. With acceptance we're doing the exact opposite. This is when you decline the brain's request to take an action in the environment. This forces the brain to confront the weakness thus you give yourself the opportunity to build new neural pathways. In terms of a conscious experience this may feel like mental suffering so for example you might feel a strong feeling of anger, sadness, or even happiness (such as winning the lottery and then later the pathways strengthen so the feeling of happiness goes away). So for example if you have social anxiety because you're afraid of people looking at you all you need to do is go outside and just be with the suffering since the brain adapts that way. Then that form of social anxiety goes away. If you have presentation anxiety the same thing can happen where you fear embarrassment so you put yourself in a situation where that's the case and the brain is forced to build new connections dealing with this particular outcome (of let's say people laughing at you). The point of meditation for example is to sit with suffering it is to be in suffering so that the brain adapts and you start thinking about these negative thoughts that much less. A negative thought arises and you think about it intentionally (non-reactivity - by allowing the thought to be there instead of reactivity where you try to distract yourself). Once again acceptance/non-reactivity is when you are with the thought to give the brain the opportunity to strengthen the pathways, to reinforce the pathways. Avoidance/reactivity is when you try to distract yourself of thought. Remember that all thoughts pertain to desires something that you want to happen whether it is to avoid or to accept an outcome. The brain takes the highest priority thought as the weakest reinforced pathway. So for example if you're at an airport you might have social anxiety because there are a lot of people around you but then the brain overrides it with the fear of flying because you're afraid of heights or afraid of a bad outcome when flying. So the brain overrides the current anxiety that being social anxiety with the weakest reinforced pathway that being flying. Then you think about it long enough and then you start to care a little less and you move onto thinking about something else. So these are the two main ways on how to address fear and they are the most natural and best ways on doing so. Now you may ask which one is better? I believe they are both good especially in combination but I will address the main tradeoff for choosing one over the other. Avoidance can lead to less anxiety and more confidence but the mental vulnerability remains. If you accept then you feel mental suffering at first but then the mental vulnerability goes away. This means that avoidance is easier but the mental vulnerability remains behind the scenes whereas acceptance is harder since you require the use of willpower which leads to the brain having to change so the mental vulnerability goes away. This is important to realize: Avoidance is the stopping of fear such as anticipation anxiety whereas acceptance is the stopping of negative emotions because the outcome happened after the fact. Now you may have a question: Is it possible to avoid and accept at the same time? The answer is yes but we need to be careful. The brain processes corresponding to each approach cannot happen at the same exact time. With that being said, you can most definitely actively avoid a bad outcome from taking place while accepting it. If you study for an exam you are decreasing the probability of the bad outcome taking place meaning the outcome of you failing the exam. But on the other hand if you intentionally think about failing the exam then the brain strengthens the neural connections for that outcome thus even if you were to fail you would not get emotionally affected. You are actively avoiding getting a bad grade on the exam by studying but at the same time if you were to fail you would already be mentally prepared for it due to again the strengthening of neural connections. In case you missed it, changing the belief system reduces anxiety and negative emotions. Avoidance and acceptance are both byproducts of changing belief and belief changes desire values. By belief that are two types. There is the belief in probability where you believe the chances of a bad outcome happening is low thus giving you more confidence. This type of belief system has already been addressed. I am talking about more abstract beliefs that can give you more confidence behind the scenes. If you believe that a cold shower isn't going to be that bad because other people take cold showers, now the value of the bad outcome (the discomfort) starts to reduce. The interpretation of this outcome starts to change for the better because now you don't see a cold shower as serious as you once did. There are many different belief systems that can change relating to various different outcomes so it really depends on what we're talking about. If you can change these abstract desires around then you are going to have less fear. Now of course this happens automatically in the environment when you gain experience doing things. If you have a lot of positive reinforcement then your beliefs start to change to your benefit. The problem however is that this doesn't always happen, as a matter of fact the belief system can be rather stubborn to change. This is why if you take time to mentally think about past experiences or learn from other peoples' experiences that can shape the belief system to give you more confidence that way. This belief system approach alone can give you a lot of confidence. Experience leads to change of interpretation which leads to change of mood because now the bad outcome is being interpreted as less negative thus giving you more confidence to act on something that would normally prevent you from acting upon.</p>
+  </div>
+</div>
+
+<script>
+function makeRain(parentId){
+  new p5(function(p){
+    let drops=[],splashes=[];
+    p.setup=function(){
+      const parent=document.getElementById(parentId);
+      let cnv=p.createCanvas(parent.offsetWidth||window.innerWidth,parent.offsetHeight||window.innerHeight);
+      cnv.parent(parentId);
+      for(let i=0;i<420;i++)drops.push(new Drop());
+    };
+    p.draw=function(){
+      p.background('#000000');
+      for(let d of drops){d.fall();d.show();}
+      for(let i=splashes.length-1;i>=0;i--){splashes[i].update();splashes[i].show();if(splashes[i].finished())splashes.splice(i,1);}
+    };
+    p.windowResized=function(){const par=document.getElementById(parentId);p.resizeCanvas(par.offsetWidth||window.innerWidth,par.offsetHeight||window.innerHeight);};
+    class Drop{
+      constructor(){this.reset();}
+      reset(){this.x=p.random(p.width);this.y=p.random(-p.height,0);this.len=p.random(12,28);this.speed=p.random(6,12);this.thickness=p.random(1,2);this.col=p.lerpColor(p.color('#a20000'),p.color('#6b0000'),p.random());}
+      fall(){this.y+=this.speed;if(this.y>p.height){for(let i=0;i<p.random(1,4);i++)splashes.push(new Splash(this.x,p.height));this.reset();this.y=p.random(-200,-50);}}
+      show(){p.stroke(this.col);p.strokeWeight(this.thickness);p.line(this.x,this.y,this.x,this.y+this.len);}
+    }
+    class Splash{
+      constructor(x,y){this.x=x;this.y=y;this.vx=p.random(-1.5,1.5);this.vy=p.random(-3,-1);this.life=255;this.size=p.random(1,3);this.col=p.lerpColor(p.color('#a20000'),p.color('#6b0000'),p.random());}
+      update(){this.x+=this.vx;this.y+=this.vy;this.vy+=0.25;this.life-=10;}
+      finished(){return this.life<0;}
+      show(){p.noStroke();p.fill(p.red(this.col),p.green(this.col),p.blue(this.col),this.life);p.ellipse(this.x,this.y,this.size);}
+    }
+  },'');
+}
+makeRain('bg-rain');
+
+(function(){
+  const canvas=document.getElementById('sword-cursor');
+  const ctx=canvas.getContext('2d');
+  let mouseX=-999,mouseY=-999,swordActive=false,swordParticles=[];
+  const SIZE=60;
+  function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  window.addEventListener('mousemove',e=>{mouseX=e.clientX;mouseY=e.clientY;});
+  window.activateSwordCursor=function(){swordActive=true;canvas.style.opacity='1';};
+  function getSwordShape(cx,cy){
+    const bL=SIZE,bW=SIZE*0.15,gW=SIZE*0.6*0.80,hL=SIZE*0.35;
+    return{tip:{x:cx,y:cy-bL},bladeLeft:{x:cx-bW,y:cy-bL*0.4},bladeRight:{x:cx+bW,y:cy-bL*0.4},guardLeft:{x:cx-gW/2,y:cy},guardRight:{x:cx+gW/2,y:cy},guardCenter:{x:cx,y:cy},pommel:{x:cx,y:cy+hL}};
+  }
+  function drawSword(s){
+    ctx.strokeStyle='rgba(162,0,0,0.88)';ctx.lineWidth=2;ctx.beginPath();
+    ctx.moveTo(s.bladeLeft.x,s.bladeLeft.y);ctx.lineTo(s.tip.x,s.tip.y);
+    ctx.moveTo(s.bladeRight.x,s.bladeRight.y);ctx.lineTo(s.tip.x,s.tip.y);
+    ctx.moveTo(s.bladeLeft.x,s.bladeLeft.y);ctx.lineTo(s.bladeRight.x,s.bladeRight.y);
+    ctx.moveTo(s.guardCenter.x,s.guardCenter.y);ctx.lineTo((s.bladeLeft.x+s.bladeRight.x)/2,s.bladeLeft.y);
+    ctx.moveTo(s.guardLeft.x,s.guardLeft.y);ctx.lineTo(s.guardRight.x,s.guardRight.y);
+    ctx.moveTo(s.guardCenter.x,s.guardCenter.y);ctx.lineTo(s.pommel.x,s.pommel.y);
+    ctx.stroke();
+    ctx.fillStyle='rgba(180,20,20,0.95)';ctx.beginPath();ctx.arc(s.pommel.x,s.pommel.y,3,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='rgba(162,0,0,0.18)';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(s.bladeLeft.x,s.bladeLeft.y);ctx.lineTo(s.tip.x,s.tip.y);ctx.moveTo(s.bladeRight.x,s.bladeRight.y);ctx.lineTo(s.tip.x,s.tip.y);ctx.stroke();
+  }
+  class SwordParticle{
+    constructor(x,y,strong){
+      this.x=x+(Math.random()*4-2);this.y=y+(Math.random()*4-2);
+      this.vx=Math.random()*0.8-0.4;this.vy=Math.random()*1.2+1.0;
+      if(strong){this.vy+=Math.random()*0.7+0.5;}
+      this.life=1;this.decay=strong?(Math.random()*0.015+0.02):(Math.random()*0.02+0.03);
+      this.size=strong?(Math.random()*4+5):(Math.random()*3+3);
+      this.wobble=Math.random()*0.05+0.05;this.wo=Math.random()*10000;this.frame=0;
+    }
+    update(){this.frame++;this.x+=this.vx+Math.sin(this.frame*this.wobble+this.wo)*0.4;this.y-=Math.abs(this.vy);this.vy-=0.02;this.vx*=0.97;this.life-=this.decay;}
+    draw(){
+      if(this.life<=0)return;
+      const a=this.life,sz=this.size*a;
+      const rVal=Math.round(a*162),gVal=Math.round(a*0),bVal=Math.round(a*0);
+      ctx.fillStyle=`rgba(${rVal},${gVal},${bVal},${a*0.42})`;
+      ctx.beginPath();ctx.ellipse(this.x,this.y,sz,sz*1.25,0,0,Math.PI*2);ctx.fill();
+    }
+    isDead(){return this.life<=0;}
+  }
+  function spawnAlong(a,b,chance){for(let i=0;i<4;i++){const t=(i+0.5)/4,mx=a.x+(b.x-a.x)*t,my=a.y+(b.y-a.y)*t;if(Math.random()<chance)swordParticles.push(new SwordParticle(mx,my,false));}}
+  function swordLoop(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    if(swordActive&&mouseX>-900){
+      const s=getSwordShape(mouseX,mouseY+SIZE*0.2);
+      drawSword(s);
+      spawnAlong(s.bladeLeft,s.tip,0.6);spawnAlong(s.bladeRight,s.tip,0.6);
+      for(let i=0;i<2;i++)swordParticles.push(new SwordParticle(s.tip.x,s.tip.y,true));
+      spawnAlong(s.guardLeft,s.guardRight,0.3);
+    }
+    swordParticles=swordParticles.filter(p=>!p.isDead());
+    for(const p of swordParticles){p.update();p.draw();}
+    requestAnimationFrame(swordLoop);
+  }
+  swordLoop();
+})();
+
+window.activateSwordCursor && window.activateSwordCursor();
+</script>
+</body>
+</html>

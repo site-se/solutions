@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Stuttering Empire — OCD</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; cursor:none !important; }
+html, body { width:100%; height:100%; background:#000; color:#fff; overflow:hidden; }
+
+#bg-rain { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+#bg-rain canvas { display:block; width:100%!important; height:100%!important; }
+
+.scanlines { position:fixed; inset:0; z-index:1; pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.06) 2px,rgba(0,0,0,0.06) 4px); }
+
+#sword-cursor { position:fixed; top:0; left:0; width:100%; height:100%; z-index:9998; pointer-events:none; opacity:1; }
+
+.sa-topbar {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  height:48px;
+  background:#000000;
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(162,0,0,0.15);
+  display:flex; align-items:center; justify-content:center;
+  gap:18px;
+}
+.sa-topbar-label {
+  font-family:'Share Tech Mono',monospace; font-size:0.68rem;
+  letter-spacing:0.25em; color:rgba(255,255,255,0.3); text-transform:uppercase;
+}
+.sa-topbar-link {
+  font-family:'Orbitron',sans-serif; font-size:0.6rem; font-weight:600;
+  letter-spacing:4px; text-transform:uppercase; text-decoration:none;
+  color:rgba(162,0,0,0.9); border:1px solid rgba(162,0,0,0.3);
+  padding:5px 16px; transition:color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  cursor:none;
+}
+.sa-topbar-link:hover {
+  color:#cc2222; border-color:rgba(162,0,0,0.7);
+  box-shadow:0 0 14px rgba(162,0,0,0.35);
+}
+
+.sa-card {
+  position:fixed; inset:0; z-index:10;
+  top:48px;
+  overflow-y:auto;
+  padding:0;
+}
+.sa-card { scrollbar-width:none; -ms-overflow-style:none; }
+.sa-card::-webkit-scrollbar { display:none; }
+
+.sa-inner {
+  width:100%; max-width:820px;
+  margin:3.5rem auto 3.5rem;
+  padding:3rem 3rem 3rem;
+  background:rgba(4,4,13,0.55);
+  border:1px solid rgba(162,0,0,0.1);
+}
+
+.sa-title {
+  font-family:'Orbitron',sans-serif; font-size:1.4rem; font-weight:700;
+  letter-spacing:5px; color:#fff; margin-bottom:2rem;
+  border-bottom:1px solid rgba(162,0,0,0.15); padding-bottom:1rem;
+}
+
+.ko-hero-section-body {
+  font-family:'Rajdhani',sans-serif; font-size:1rem; font-weight:500;
+  line-height:2.1; color:rgba(255,255,255,0.75);
+}
+</style>
+</head>
+<body>
+<div class="scanlines"></div>
+<div id="bg-rain"></div>
+<canvas id="sword-cursor"></canvas>
+
+<div class="sa-topbar">
+  <span class="sa-topbar-label">The Stuttering Empire</span>
+  <a class="sa-topbar-link" href="https://site-se.github.io/" target="_blank">Visit the Full Website ›</a>
+</div>
+
+<div class="sa-card">
+  <div class="sa-inner">
+    <div class="sa-title">OCD</div>
+    <p class="ko-hero-section-body">This is also going to be the same explanation to that of anxiety but only 1/2 of the explanation (which means you have to read less). This is where you practice acceptance instead of avoidance (look back at the anxiety section). Do not get confused even though anxiety and OCD are different sections the solution is the same. Avoidance fuels the problem of OCD because you rob yourself of the opportunity to create new neural pathways. Let's say someone has severe OCD where the brain asks them to wash their hands continuously. If you accept the brain's request to wash your hands, meaning you wash your hands, then you are fueling the cycle of suffering so you only continue to fuel the cycle of OCD. To not fuel the cycle of OCD you need to decline the brain's request to perform the action. The brain asks you to wash your hands so you instead decline and do not wash your hands. At first this is going to cause mental suffering because now you are forced to face the bad outcome of having your hands dirtier than before. The more mental suffering you feel the more progress you make because now you give the brain the opportunity to adapt by strengthening neural connections. So this is how to stop the cycle of suffering that is OCD. You rely on acceptance instead of avoidance. Magical thinking is a more severe form of OCD as this is an OCD-variant but has the same solution. The brain asks you to perform a ritual because it predicts that if you do not perform the ritual then the bad outcome is going to take place. This feeling is able to be strong to the point where you feel forced to flick light switch on exactly 6x in a row to avoid the bad outcome from taking place. Magical thinking can occur throughout hundreds of times per day. So the way to stop this problem is by once again declining the brain's request to perform the ritual. If the brain asks you to perform a ritual you decline thus this forces changes to the brain. The brain is now forced to confront the bad outcome it once sought to avoid because it is no longer trying to avoid the bad outcome (by not taking an action).</p>
+  </div>
+</div>
+
+<script>
+function makeRain(parentId){
+  new p5(function(p){
+    let drops=[],splashes=[];
+    p.setup=function(){
+      const parent=document.getElementById(parentId);
+      let cnv=p.createCanvas(parent.offsetWidth||window.innerWidth,parent.offsetHeight||window.innerHeight);
+      cnv.parent(parentId);
+      for(let i=0;i<420;i++)drops.push(new Drop());
+    };
+    p.draw=function(){
+      p.background('#000000');
+      for(let d of drops){d.fall();d.show();}
+      for(let i=splashes.length-1;i>=0;i--){splashes[i].update();splashes[i].show();if(splashes[i].finished())splashes.splice(i,1);}
+    };
+    p.windowResized=function(){const par=document.getElementById(parentId);p.resizeCanvas(par.offsetWidth||window.innerWidth,par.offsetHeight||window.innerHeight);};
+    class Drop{
+      constructor(){this.reset();}
+      reset(){this.x=p.random(p.width);this.y=p.random(-p.height,0);this.len=p.random(12,28);this.speed=p.random(6,12);this.thickness=p.random(1,2);this.col=p.lerpColor(p.color('#a20000'),p.color('#6b0000'),p.random());}
+      fall(){this.y+=this.speed;if(this.y>p.height){for(let i=0;i<p.random(1,4);i++)splashes.push(new Splash(this.x,p.height));this.reset();this.y=p.random(-200,-50);}}
+      show(){p.stroke(this.col);p.strokeWeight(this.thickness);p.line(this.x,this.y,this.x,this.y+this.len);}
+    }
+    class Splash{
+      constructor(x,y){this.x=x;this.y=y;this.vx=p.random(-1.5,1.5);this.vy=p.random(-3,-1);this.life=255;this.size=p.random(1,3);this.col=p.lerpColor(p.color('#a20000'),p.color('#6b0000'),p.random());}
+      update(){this.x+=this.vx;this.y+=this.vy;this.vy+=0.25;this.life-=10;}
+      finished(){return this.life<0;}
+      show(){p.noStroke();p.fill(p.red(this.col),p.green(this.col),p.blue(this.col),this.life);p.ellipse(this.x,this.y,this.size);}
+    }
+  },'');
+}
+makeRain('bg-rain');
+
+(function(){
+  const canvas=document.getElementById('sword-cursor');
+  const ctx=canvas.getContext('2d');
+  let mouseX=-999,mouseY=-999,swordActive=false,swordParticles=[];
+  const SIZE=60;
+  function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  window.addEventListener('mousemove',e=>{mouseX=e.clientX;mouseY=e.clientY;});
+  window.activateSwordCursor=function(){swordActive=true;canvas.style.opacity='1';};
+  function getSwordShape(cx,cy){
+    const bL=SIZE,bW=SIZE*0.15,gW=SIZE*0.6*0.80,hL=SIZE*0.35;
+    return{tip:{x:cx,y:cy-bL},bladeLeft:{x:cx-bW,y:cy-bL*0.4},bladeRight:{x:cx+bW,y:cy-bL*0.4},guardLeft:{x:cx-gW/2,y:cy},guardRight:{x:cx+gW/2,y:cy},guardCenter:{x:cx,y:cy},pommel:{x:cx,y:cy+hL}};
+  }
+  function drawSword(s){
+    ctx.strokeStyle='rgba(162,0,0,0.88)';ctx.lineWidth=2;ctx.beginPath();
+    ctx.moveTo(s.bladeLeft.x,s.bladeLeft.y);ctx.lineTo(s.tip.x,s.tip.y);
+    ctx.moveTo(s.bladeRight.x,s.bladeRight.y);ctx.lineTo(s.tip.x,s.tip.y);
+    ctx.moveTo(s.bladeLeft.x,s.bladeLeft.y);ctx.lineTo(s.bladeRight.x,s.bladeRight.y);
+    ctx.moveTo(s.guardCenter.x,s.guardCenter.y);ctx.lineTo((s.bladeLeft.x+s.bladeRight.x)/2,s.bladeLeft.y);
+    ctx.moveTo(s.guardLeft.x,s.guardLeft.y);ctx.lineTo(s.guardRight.x,s.guardRight.y);
+    ctx.moveTo(s.guardCenter.x,s.guardCenter.y);ctx.lineTo(s.pommel.x,s.pommel.y);
+    ctx.stroke();
+    ctx.fillStyle='rgba(180,20,20,0.95)';ctx.beginPath();ctx.arc(s.pommel.x,s.pommel.y,3,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='rgba(162,0,0,0.18)';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(s.bladeLeft.x,s.bladeLeft.y);ctx.lineTo(s.tip.x,s.tip.y);ctx.moveTo(s.bladeRight.x,s.bladeRight.y);ctx.lineTo(s.tip.x,s.tip.y);ctx.stroke();
+  }
+  class SwordParticle{
+    constructor(x,y,strong){
+      this.x=x+(Math.random()*4-2);this.y=y+(Math.random()*4-2);
+      this.vx=Math.random()*0.8-0.4;this.vy=Math.random()*1.2+1.0;
+      if(strong){this.vy+=Math.random()*0.7+0.5;}
+      this.life=1;this.decay=strong?(Math.random()*0.015+0.02):(Math.random()*0.02+0.03);
+      this.size=strong?(Math.random()*4+5):(Math.random()*3+3);
+      this.wobble=Math.random()*0.05+0.05;this.wo=Math.random()*10000;this.frame=0;
+    }
+    update(){this.frame++;this.x+=this.vx+Math.sin(this.frame*this.wobble+this.wo)*0.4;this.y-=Math.abs(this.vy);this.vy-=0.02;this.vx*=0.97;this.life-=this.decay;}
+    draw(){
+      if(this.life<=0)return;
+      const a=this.life,sz=this.size*a;
+      const rVal=Math.round(a*162),gVal=Math.round(a*0),bVal=Math.round(a*0);
+      ctx.fillStyle=`rgba(${rVal},${gVal},${bVal},${a*0.42})`;
+      ctx.beginPath();ctx.ellipse(this.x,this.y,sz,sz*1.25,0,0,Math.PI*2);ctx.fill();
+    }
+    isDead(){return this.life<=0;}
+  }
+  function spawnAlong(a,b,chance){for(let i=0;i<4;i++){const t=(i+0.5)/4,mx=a.x+(b.x-a.x)*t,my=a.y+(b.y-a.y)*t;if(Math.random()<chance)swordParticles.push(new SwordParticle(mx,my,false));}}
+  function swordLoop(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    if(swordActive&&mouseX>-900){
+      const s=getSwordShape(mouseX,mouseY+SIZE*0.2);
+      drawSword(s);
+      spawnAlong(s.bladeLeft,s.tip,0.6);spawnAlong(s.bladeRight,s.tip,0.6);
+      for(let i=0;i<2;i++)swordParticles.push(new SwordParticle(s.tip.x,s.tip.y,true));
+      spawnAlong(s.guardLeft,s.guardRight,0.3);
+    }
+    swordParticles=swordParticles.filter(p=>!p.isDead());
+    for(const p of swordParticles){p.update();p.draw();}
+    requestAnimationFrame(swordLoop);
+  }
+  swordLoop();
+})();
+
+window.activateSwordCursor && window.activateSwordCursor();
+</script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Stuttering Empire — Exposure Therapy</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; cursor:none !important; }
+html, body { width:100%; height:100%; background:#000; color:#fff; overflow:hidden; }
+
+#bg-rain { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+#bg-rain canvas { display:block; width:100%!important; height:100%!important; }
+
+.scanlines { position:fixed; inset:0; z-index:1; pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.06) 2px,rgba(0,0,0,0.06) 4px); }
+
+#sword-cursor { position:fixed; top:0; left:0; width:100%; height:100%; z-index:9998; pointer-events:none; opacity:1; }
+
+.sa-topbar {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  height:48px;
+  background:#000000;
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(162,0,0,0.15);
+  display:flex; align-items:center; justify-content:center;
+  gap:18px;
+}
+.sa-topbar-label {
+  font-family:'Share Tech Mono',monospace; font-size:0.68rem;
+  letter-spacing:0.25em; color:rgba(255,255,255,0.3); text-transform:uppercase;
+}
+.sa-topbar-link {
+  font-family:'Orbitron',sans-serif; font-size:0.6rem; font-weight:600;
+  letter-spacing:4px; text-transform:uppercase; text-decoration:none;
+  color:rgba(162,0,0,0.9); border:1px solid rgba(162,0,0,0.3);
+  padding:5px 16px; transition:color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  cursor:none;
+}
+.sa-topbar-link:hover {
+  color:#cc2222; border-color:rgba(162,0,0,0.7);
+  box-shadow:0 0 14px rgba(162,0,0,0.35);
+}
+
+.sa-card {
+  position:fixed; inset:0; z-index:10;
+  top:48px;
+  overflow-y:auto;
+  padding:0;
+}
+.sa-card { scrollbar-width:none; -ms-overflow-style:none; }
+.sa-card::-webkit-scrollbar { display:none; }
+
+.sa-inner {
+  width:100%; max-width:820px;
+  margin:3.5rem auto 3.5rem;
+  padding:3rem 3rem 3rem;
+  background:rgba(4,4,13,0.55);
+  border:1px solid rgba(162,0,0,0.1);
+}
+
+.sa-title {
+  font-family:'Orbitron',sans-serif; font-size:1.4rem; font-weight:700;
+  letter-spacing:5px; color:#fff; margin-bottom:2rem;
+  border-bottom:1px solid rgba(162,0,0,0.15); padding-bottom:1rem;
+}
+
+.ko-hero-section-body {
+  font-family:'Rajdhani',sans-serif; font-size:1rem; font-weight:500;
+  line-height:2.1; color:rgba(255,255,255,0.75);
+}
+</style>
+</head>
+<body>
+<div class="scanlines"></div>
+<div id="bg-rain"></div>
+<canvas id="sword-cursor"></canvas>
+
+<div class="sa-topbar">
+  <span class="sa-topbar-label">The Stuttering Empire</span>
+  <a class="sa-topbar-link" href="https://site-se.github.io/" target="_blank">Visit the Full Website ›</a>
+</div>
+
+<div class="sa-card">
+  <div class="sa-inner">
+    <div class="sa-title">Exposure Therapy</div>
+    <p class="ko-hero-section-body">The brain is always going to ask you to do things throughout the day. In other words, the brain is always going to ask you to take action. You might get asked to shower, to eat food, drink water, you get instructed to perform thousands of actions throughout the day. Any action that you take is called avoidance. This is why avoidance is not a bad thing. The reason why this is called avoidance is because you take an action to avoid a worse outcome from taking place. For example, if you are walking outside and you notice how the same person is following you across a distance, you start feeling fear. This is a normal feeling to have. You then decide to take actions to avoid an even worse outcome from happening. It's not just being followed that's scary but it's because your brain defaults to thinking about an even worse outcome taking place such as getting physically harmed. The brain then asks you to change directions or to go where there's more people around to feel more secure. There is nothing wrong with taking actions to prevent bad outcomes from taking place in the environment. There is no problem with doing avoidance especially due to how practical it is. But there's a problem - doing only avoidance is going to lead to mental vulnerability and is going to exacerbate mental weakness. Now at first this might not make sense. If avoidance benefits you, then why would it also harm you in the process? The reason is because avoidance prevents the brain from adapting to outcome. You are actively running away from a bad outcome taking place. This means the brain does not have the opportunity to reinforce those pathways associated with the bad outcome itself thus is going to keep the mental vulnerability behind the scenes. If you are being followed and you decide to move in the direction of danger, you start to feel more mental suffering which is when the brain starts to adapt by strengthening neural pathways. Now obviously don't do this for this particular example because as we discussed avoidance is more practical for this particular situation. But there are going to be many situations where avoidance is not going to help you. As a matter of fact, any outcome that happened in the past is no longer able to be avoided which means the only other option is acceptance where you have to accept that the outcome had already taken place, especially if it's an undesirable outcome. Avoidance and acceptance are in complete opposite ends of each other. Avoidance is when you take an action in the environment to prevent a bad outcome from taking place. Acceptance is when you do not take an action in the environment to try to prevent a bad outcome from taking place. This means that if you do not take an action then that forces the brain to create adaptations because now it sees the outcome as unavoidable, whether it's because you have no control over the situation or because you voluntarily make the outcome unavoidable. Avoidance leads to immediate relief and more confidence, but the mental vulnerability remains. Acceptance on the other hand you have to feel suffering first but the trade-off is the mental vulnerability gets reduced and can even go away depending on how much the pathways have been strengthened. So once again, avoidance does not lead to the strengthening of neural pathways whereas acceptance does which is why you do not feel as much anxiety when you are actively avoiding something (although you may still feel a lot of anxiety behind the scenes if the way in which you're trying to avoid the bad outcome is not that effective OR if the outcome has not been accepted). This is why some people tell you to move towards than away because if you move away that's avoidance and that prevents change compared to moving towards leads to change to the brain. Now keep in mind that you do not always move towards. You should seek equilibrium with both avoidance and acceptance. One will be better than the other depending on the situation. With all that being said, do not get confused when people throw around 'cognitive behavioral therapy' around. Cognitive behavioral therapy is the same thing as exposure therapy people just like to add unnecessary separations. Exposure therapy and CBT both lead to acceptance, they both say to expose yourself to the negative outcome either mentally or physically (not all the time of course because there will be times where directly exposing yourself is impractical). Thus, they are one and the same thing as they both lead to the strengthening of neural pathways. The only reason why anxiety even exists is because you're trying to control something. In the hypothetical near or far future within the hypothetical environment, you are trying to control something meaning you are try to actively avoid an outcome which automatically makes you avoidant (which again in this case is a good thing to be avoidant). Now because we are talking about exposure therapy/CBT, we know that this is a method of acceptance not avoidance. Now you still can avoid an outcome while accepting it which is fine but most people avoid without accepting. When you move away from an outcome by taking an action in the environment you actively avoid it, by moving towards it you accept it. The way you move towards a bad outcome is by desiring to do so because you see some sort of benefit. Taking a cold shower is highly discomforting but if you move towards such an outcome then you feel better and the reason you take a cold shower in the first place is due to a desire, you have a belief that you are going to get benefit from it somehow. One note I do have to mention, you need to know what the fear even is to be able to address it using voluntary exposure therapy. Most of the time you will be able to know what the fear is but other times fear is going to not be as surface-level as you may think. So to be able to implement exposure therapy, to make it easier to implement that is, you need to do some introspection to know what the fear is. That's why I gave the example of if someone is following you, it's not so much of the following itself that makes you anxious but rather what could be a result of the following which is getting physically harmed. If you start hearing nuclear sirens that's also a result of getting physically harmed. Other ones will be more surface-level such as someone threatening to blackmail you now you're afraid of embarrassment or if you have a presentation and you're feeling nervous you're afraid of getting embarrassed. Not every fear traced back leads to physical harm other times it will be mental harm of some kind which is why both avoidance and acceptance is good because avoidance can lower the probability of the bad outcome taking place whereas acceptance doesn't care about probability and just reinforces the bad outcome altogether to remove the underlying mental vulnerability.</p>
+  </div>
+</div>
+
+<script>
+function makeRain(parentId){
+  new p5(function(p){
+    let drops=[],splashes=[];
+    p.setup=function(){
+      const parent=document.getElementById(parentId);
+      let cnv=p.createCanvas(parent.offsetWidth||window.innerWidth,parent.offsetHeight||window.innerHeight);
+      cnv.parent(parentId);
+      for(let i=0;i<420;i++)drops.push(new Drop());
+    };
+    p.draw=function(){
+      p.background('#000000');
+      for(let d of drops){d.fall();d.show();}
+      for(let i=splashes.length-1;i>=0;i--){splashes[i].update();splashes[i].show();if(splashes[i].finished())splashes.splice(i,1);}
+    };
+    p.windowResized=function(){const par=document.getElementById(parentId);p.resizeCanvas(par.offsetWidth||window.innerWidth,par.offsetHeight||window.innerHeight);};
+    class Drop{
+      constructor(){this.reset();}
+      reset(){this.x=p.random(p.width);this.y=p.random(-p.height,0);this.len=p.random(12,28);this.speed=p.random(6,12);this.thickness=p.random(1,2);this.col=p.lerpColor(p.color('#a20000'),p.color('#6b0000'),p.random());}
+      fall(){this.y+=this.speed;if(this.y>p.height){for(let i=0;i<p.random(1,4);i++)splashes.push(new Splash(this.x,p.height));this.reset();this.y=p.random(-200,-50);}}
+      show(){p.stroke(this.col);p.strokeWeight(this.thickness);p.line(this.x,this.y,this.x,this.y+this.len);}
+    }
+    class Splash{
+      constructor(x,y){this.x=x;this.y=y;this.vx=p.random(-1.5,1.5);this.vy=p.random(-3,-1);this.life=255;this.size=p.random(1,3);this.col=p.lerpColor(p.color('#a20000'),p.color('#6b0000'),p.random());}
+      update(){this.x+=this.vx;this.y+=this.vy;this.vy+=0.25;this.life-=10;}
+      finished(){return this.life<0;}
+      show(){p.noStroke();p.fill(p.red(this.col),p.green(this.col),p.blue(this.col),this.life);p.ellipse(this.x,this.y,this.size);}
+    }
+  },'');
+}
+makeRain('bg-rain');
+
+(function(){
+  const canvas=document.getElementById('sword-cursor');
+  const ctx=canvas.getContext('2d');
+  let mouseX=-999,mouseY=-999,swordActive=false,swordParticles=[];
+  const SIZE=60;
+  function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  window.addEventListener('mousemove',e=>{mouseX=e.clientX;mouseY=e.clientY;});
+  window.activateSwordCursor=function(){swordActive=true;canvas.style.opacity='1';};
+  function getSwordShape(cx,cy){
+    const bL=SIZE,bW=SIZE*0.15,gW=SIZE*0.6*0.80,hL=SIZE*0.35;
+    return{tip:{x:cx,y:cy-bL},bladeLeft:{x:cx-bW,y:cy-bL*0.4},bladeRight:{x:cx+bW,y:cy-bL*0.4},guardLeft:{x:cx-gW/2,y:cy},guardRight:{x:cx+gW/2,y:cy},guardCenter:{x:cx,y:cy},pommel:{x:cx,y:cy+hL}};
+  }
+  function drawSword(s){
+    ctx.strokeStyle='rgba(162,0,0,0.88)';ctx.lineWidth=2;ctx.beginPath();
+    ctx.moveTo(s.bladeLeft.x,s.bladeLeft.y);ctx.lineTo(s.tip.x,s.tip.y);
+    ctx.moveTo(s.bladeRight.x,s.bladeRight.y);ctx.lineTo(s.tip.x,s.tip.y);
+    ctx.moveTo(s.bladeLeft.x,s.bladeLeft.y);ctx.lineTo(s.bladeRight.x,s.bladeRight.y);
+    ctx.moveTo(s.guardCenter.x,s.guardCenter.y);ctx.lineTo((s.bladeLeft.x+s.bladeRight.x)/2,s.bladeLeft.y);
+    ctx.moveTo(s.guardLeft.x,s.guardLeft.y);ctx.lineTo(s.guardRight.x,s.guardRight.y);
+    ctx.moveTo(s.guardCenter.x,s.guardCenter.y);ctx.lineTo(s.pommel.x,s.pommel.y);
+    ctx.stroke();
+    ctx.fillStyle='rgba(180,20,20,0.95)';ctx.beginPath();ctx.arc(s.pommel.x,s.pommel.y,3,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='rgba(162,0,0,0.18)';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(s.bladeLeft.x,s.bladeLeft.y);ctx.lineTo(s.tip.x,s.tip.y);ctx.moveTo(s.bladeRight.x,s.bladeRight.y);ctx.lineTo(s.tip.x,s.tip.y);ctx.stroke();
+  }
+  class SwordParticle{
+    constructor(x,y,strong){
+      this.x=x+(Math.random()*4-2);this.y=y+(Math.random()*4-2);
+      this.vx=Math.random()*0.8-0.4;this.vy=Math.random()*1.2+1.0;
+      if(strong){this.vy+=Math.random()*0.7+0.5;}
+      this.life=1;this.decay=strong?(Math.random()*0.015+0.02):(Math.random()*0.02+0.03);
+      this.size=strong?(Math.random()*4+5):(Math.random()*3+3);
+      this.wobble=Math.random()*0.05+0.05;this.wo=Math.random()*10000;this.frame=0;
+    }
+    update(){this.frame++;this.x+=this.vx+Math.sin(this.frame*this.wobble+this.wo)*0.4;this.y-=Math.abs(this.vy);this.vy-=0.02;this.vx*=0.97;this.life-=this.decay;}
+    draw(){
+      if(this.life<=0)return;
+      const a=this.life,sz=this.size*a;
+      const rVal=Math.round(a*162),gVal=Math.round(a*0),bVal=Math.round(a*0);
+      ctx.fillStyle=`rgba(${rVal},${gVal},${bVal},${a*0.42})`;
+      ctx.beginPath();ctx.ellipse(this.x,this.y,sz,sz*1.25,0,0,Math.PI*2);ctx.fill();
+    }
+    isDead(){return this.life<=0;}
+  }
+  function spawnAlong(a,b,chance){for(let i=0;i<4;i++){const t=(i+0.5)/4,mx=a.x+(b.x-a.x)*t,my=a.y+(b.y-a.y)*t;if(Math.random()<chance)swordParticles.push(new SwordParticle(mx,my,false));}}
+  function swordLoop(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    if(swordActive&&mouseX>-900){
+      const s=getSwordShape(mouseX,mouseY+SIZE*0.2);
+      drawSword(s);
+      spawnAlong(s.bladeLeft,s.tip,0.6);spawnAlong(s.bladeRight,s.tip,0.6);
+      for(let i=0;i<2;i++)swordParticles.push(new SwordParticle(s.tip.x,s.tip.y,true));
+      spawnAlong(s.guardLeft,s.guardRight,0.3);
+    }
+    swordParticles=swordParticles.filter(p=>!p.isDead());
+    for(const p of swordParticles){p.update();p.draw();}
+    requestAnimationFrame(swordLoop);
+  }
+  swordLoop();
+})();
+
+window.activateSwordCursor && window.activateSwordCursor();
+</script>
+</body>
+</html>
